@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#005037"><title>CGEX | Inteligencia Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="rail">
+  <div class="identity"><img src="assets/logo-institucional.svg" alt="Logo institucional"><span>CGEX <i>INTELIGENCIA COMERCIAL</i></span></div>
+  <nav>
+    <button class="nav active" data-view="overview"><b>01</b><span>Vista ejecutiva</span><em>↗</em></button>
+    <button class="nav" data-view="advisors"><b>02</b><span>Control de asesores</span><em>↗</em></button>
+    <button class="nav" data-view="sales"><b>03</b><span>Detalle de ventas</span><em>↗</em></button>
+    <button class="nav" data-view="capture"><b>04</b><span>Registrar operación</span><em>↗</em></button>
+  </nav>
+  <div class="rail-foot"><span class="pulse"></span><div><strong>TRAMO 3 · 2026</strong><small>23 NOV — 12 DIC</small></div></div>
+</aside>
+<main class="workspace">
+<header class="masthead"><div><h1 id="page-title">El pulso de la campaña.</h1></div><div class="mast-actions"><span class="period-chip"><i></i> 23 NOV — 12 DIC 2026</span><button id="refresh" class="icon-btn" title="Actualizar vista">↻</button></div></header>
+
+<section class="screen active" id="screen-overview">
+  <div class="hero-band"><div><div class="overline">OBJETIVO DEL TRAMO</div><div class="hero-number"><strong id="total-goal">492</strong><span>ventas objetivo</span></div><div class="hero-meta"><span>INICIO <b>23.11.2026</b></span><span>CIERRE <b>12.12.2026</b></span></div></div><div class="hero-side"><div class="hero-ring"><div><strong id="hero-rate">21.3%</strong><small>cumplimiento</small></div></div><div class="hero-sidecopy"><b id="hero-sales">105</b><span>ventas contabilizadas</span><small><strong id="hero-pending">387</strong> por alcanzar</small></div></div><div class="hero-watermark">CGEX</div></div>
+  <div class="section-line"><div><h2>Indicadores clave</h2></div></div>
+  <div class="metric-grid">
+    <article class="metric"><div class="metric-symbol">↗</div><label>VENTAS REGISTRADAS</label><strong id="metric-sales">105</strong><small>Acumulado del tramo</small></article>
+    <article class="metric"><div class="metric-symbol">◎</div><label>OBJETIVO PENDIENTE</label><strong id="metric-pending">387</strong><small>Para completar la meta</small></article>
+    <article class="metric"><div class="metric-symbol">◷</div><label>ASESORES EN ARCHIVO</label><strong id="metric-advisors">24</strong><small>Registros en Meta por Asesor</small></article>
+    <article class="metric"><div class="metric-symbol">⌁</div><label>RITMO REQUERIDO</label><strong id="metric-daily">—</strong><small>Ventas por día restante · por calcular</small></article>
+  </div>
+  <div class="visual-grid">
+    <article class="surface chart-surface"><div class="surface-head"><div><h3>El avance día a día</h3></div><span class="chart-key"><i></i> VENTAS</span></div><div class="empty-chart" id="daily-empty"><div class="empty-icon">⌁</div><b>Tu curva comercial aparecerá aquí</b><p>Cuando se registren las ventas con su fecha, mostraremos el avance diario y la meta pendiente trasladada al siguiente día.</p></div><canvas id="daily-chart" hidden></canvas></article>
+    <article class="surface pace-surface"><div class="surface-head"><div><h3>Meta que se mueve contigo</h3><p>La meta no cumplida se acumula para el siguiente día hábil.</p></div></div><div class="carry-visual"><div class="carry-step"><span>DÍA 01</span><b>Meta base</b><strong>3</strong></div><div class="carry-arrow">→</div><div class="carry-step carry-warn"><span>SI VENDE 2</span><b>Saldo pendiente</b><strong>+1</strong></div><div class="carry-arrow">→</div><div class="carry-step carry-next"><span>DÍA 02</span><b>Nueva meta</b><strong>4</strong></div></div><div class="formula-note"><b>Regla de arrastre</b><span>Meta ajustada del día = meta base del día + saldo pendiente anterior.</span></div><div class="carry-foot"><span class="tiny-dot"></span> El saldo se reduce con cada venta confirmada.</div></article>
+  </div>
+  <div class="section-line lower"><div><h2>Quién está marcando el ritmo</h2></div><button class="text-link" data-goto="advisors">Ver control de asesores ↗</button></div>
+  <article class="surface table-surface"><div class="table-top"><div><b>Ranking de cumplimiento</b><small>Ordenado por porcentaje de avance individual</small></div><label class="mini-filter-label">Nivel <select id="overview-level-filter"><option value="">Todos</option></select></label></div><div class="table-wrap"><table><thead><tr><th>POS.</th><th>ASESOR</th><th>NIVEL</th><th>META</th><th>AVANCE</th><th>PENDIENTE</th><th>CUMPLIMIENTO</th></tr></thead><tbody id="overview-ranking"></tbody></table></div></article>
+</section>
+
+<section class="screen" id="screen-advisors">
+ <div class="advisor-summary" id="advisor-summary"></div>
+ <div class="filter-bar"><label>BUSCAR ASESOR<input id="advisor-query" placeholder="Nombre o apellido..."></label><label>NIVEL<select id="level-filter"><option value="">Todos los niveles</option></select></label><label>ESTADO<select id="status-filter"><option value="">Todos los estados</option><option>Activo</option><option>Inactivo</option><option>Por validar</option></select></label><button id="clear-filters" class="clear-btn">Limpiar filtros ↺</button></div>
+ <div class="advisor-layout"><article class="surface advisor-list"><div class="list-heading"><b>Equipo comercial</b><span id="filtered-count">24 registros</span></div><div id="advisor-cards"></div></article><article class="surface advisor-detail"><div class="detail-top"><div><h3 id="detail-name">Selecciona un asesor</h3><span class="detail-tags"><i id="detail-level">—</i><i id="detail-status">Por validar</i></span></div><div class="detail-percent" id="detail-rate">—%</div></div><div class="detail-kpis"><div><small>OBJETIVO</small><b id="detail-goal">—</b></div><div><small>VENTAS</small><b id="detail-sales">—</b></div><div><small>FALTAN</small><b id="detail-pending">—</b></div></div><div class="detail-progress"><div><span>Avance hacia la meta</span><b id="detail-progress-label">—</b></div><div class="progress-scale"><span class="scale-end">0</span><div class="progress-track"><i id="detail-progress"></i><b class="progress-marker marker-40" aria-label="Umbral 40%"></b><b class="progress-marker marker-70" aria-label="Umbral 70%"></b></div><span class="scale-end">100%</span></div></div><div class="detail-chart-title"><b>Ritmo comercial</b><small>Diario · semanal · mensual</small></div><div class="detail-empty">El histórico diario, semanal y mensual se habilitará al conectar las ventas registradas con sus fechas.</div><div class="detail-tip"><b>Lectura de gestión</b><span id="detail-tip">Selecciona un asesor para consultar su desempeño.</span></div></article></div>
+</section>
+
+<section class="screen" id="screen-sales">
+ <div class="filter-bar sales-filters"><label>BUSCAR PROSPECTO<input id="sales-query" placeholder="Nombre, celular o correo..."></label><label>ASESOR<select id="sales-advisor-filter"><option value="">Todos los asesores</option></select></label><label>ESTADO<select id="sales-status-filter"><option value="">Todos</option><option>Confirmada</option><option>En seguimiento</option><option>Anulada</option></select></label><button class="export-btn" id="export-sales">↓ Exportar CSV</button></div>
+ <article class="surface table-surface"><div class="table-top"><div><b>Registro de operaciones</b><small id="sales-total"></small></div></div><div class="table-wrap"><table class="sales-table"><thead><tr><th>N° VENTA</th><th>FECHA</th><th>ASESOR</th><th>PROSPECTO</th><th>MÓVIL</th><th>EMAIL</th><th>CIUDAD</th><th>MODALIDAD</th><th>PROGRAMA</th><th>ESTADO</th></tr></thead><tbody id="sales-body"><tr><td colspan="10" class="empty-row">Todavía no hay registros de ventas individuales conectados. La hoja actual contiene avances consolidados, no el detalle completo de prospectos.</td></tr></tbody></table></div></article>
+</section>
+
+<section class="screen" id="screen-capture">
+ <form id="capture-form" class="surface capture-form">
+  <div class="form-intro"><h3>Datos del prospecto</h3><p class="required-note">Los campos marcados con * son obligatorios.</p></div>
+  <div class="form-fields">
+   <label>Asesor responsable *<select id="capture-advisor" required><option value="">Seleccionar asesor</option></select></label>
+   <label>Fecha de venta *<input type="date" id="capture-date" required></label>
+   <label class="wide">Nombres y apellidos *<input id="capture-name" required placeholder="Nombre completo del prospecto"></label>
+   <label>Teléfono móvil<input id="capture-phone" type="tel" placeholder="999 999 999"></label>
+   <label>Correo electrónico<input id="capture-email" type="email" placeholder="nombre@correo.com"></label>
+   <label>Ciudad<input id="capture-city" placeholder="Ciudad"></label>
+   <label>Modalidad de estudios<select id="capture-modality"><option value="">Seleccionar modalidad</option><option>Presencial</option><option>Semipresencial</option><option>Virtual</option><option>A distancia</option></select></label>
+   <label class="wide">Programa de estudios<input id="capture-program" placeholder="Nombre del programa"></label>
+   <label>Estado de operación<select id="capture-status"><option>Confirmada</option><option>En seguimiento</option><option>Anulada</option></select></label>
+   <label class="wide">Observaciones<textarea id="capture-notes" rows="3" placeholder="Información complementaria..."></textarea></label>
+  </div>
+  <div class="form-bottom"><span id="capture-feedback"></span><button type="submit" disabled>Guardar operación <b>↗</b></button></div>
+ </form>
+</section>
+
+</main>
+</div>
+<script src="js/seed-data.js"></script><script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
